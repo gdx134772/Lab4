@@ -1,0 +1,14 @@
+# Ignoruj wirtualne środowisko
+backend/venv/
+venv/
+
+# Ignoruj skompilowane pliki Pythona
+__pycache__/
+*.pyc
+
+# Ignoruj lokalną bazę danych (dobre praktyki - baza powinna być tworzona lokalnie)
+backend/instance/
+*.db
+
+# Ignoruj ustawienia VS Code
+.vscode/

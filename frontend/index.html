@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super ToDo App</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round"></div>
+        </label>
+        <em>Tryb ciemny</em>
+    </div>
+
+    <div class="container">
+        <h1 class="app-title">✨ ToDo Premium</h1>
+        <div id="message" class="message"></div>
+
+        <div id="auth-section">
+            <div class="card">
+                <h2>Witaj!</h2>
+                <input type="email" id="email" placeholder="Adres Email">
+                <input type="password" id="password" placeholder="Hasło">
+                <div class="auth-buttons">
+                    <button onclick="handleLogin()" id="btn-login">Zaloguj się</button>
+                    <button onclick="handleRegister()" id="btn-register" class="secondary">Załóż konto</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="app-section" style="display: none;">
+            <div class="header-bar">
+                <span id="user-info"></span>
+                <button onclick="logout()" class="logout-btn">Wyloguj</button>
+            </div>
+
+            <div id="admin-panel" class="admin-panel" style="display: none;">
+                <h3>👑 Panel Administratora</h3>
+                <button onclick="loadUsers()" class="small-btn">Pokaż użytkowników</button>
+                <ul id="users-list"></ul>
+            </div>
+
+            <div class="add-task-card">
+                <input type="text" id="new-task-title" placeholder="Co masz do zrobienia?">
+                
+                <div class="task-options">
+                    <select id="new-task-priority">
+                        <option value="Niski">🟢 Niski</option>
+                        <option value="Normalny" selected>🔵 Normalny</option>
+                        <option value="Wysoki">🔴 Wysoki</option>
+                    </select>
+                    
+                    <select id="new-task-category">
+                        <option value="Ogólne">📂 Ogólne</option>
+                        <option value="Praca">💼 Praca</option>
+                        <option value="Dom">🏠 Dom</option>
+                        <option value="Zakupy">🛒 Zakupy</option>
+                    </select>
+
+                    <input type="date" id="new-task-date">
+                </div>
+                
+                <button onclick="addTask()" class="add-btn">Dodaj Zadanie</button>
+            </div>
+
+            <div class="filters">
+                <button onclick="filterTasks('all')" class="filter-btn active" id="filter-all">Wszystkie</button>
+                <button onclick="filterTasks('active')" class="filter-btn" id="filter-active">Do zrobienia</button>
+                <button onclick="filterTasks('completed')" class="filter-btn" id="filter-completed">Zakończone</button>
+            </div>
+
+            <ul id="tasks-list" class="tasks-list"></ul>
+            
+            <div class="stats">
+                Zadań: <span id="total-count">0</span> | Wykonano: <span id="done-count">0</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeEditModal()">&times;</span>
+            <h2>Edytuj zadanie</h2>
+            
+            <input type="text" id="edit-title" placeholder="Tytuł zadania">
+            
+            <label>Priorytet:</label>
+            <select id="edit-priority">
+                <option value="Niski">🟢 Niski</option>
+                <option value="Normalny">🔵 Normalny</option>
+                <option value="Wysoki">🔴 Wysoki</option>
+            </select>
+
+            <label>Kategoria:</label>
+            <select id="edit-category">
+                <option value="Ogólne">📂 Ogólne</option>
+                <option value="Praca">💼 Praca</option>
+                <option value="Dom">🏠 Dom</option>
+                <option value="Zakupy">🛒 Zakupy</option>
+            </select>
+
+            <label>Data:</label>
+            <input type="date" id="edit-date">
+
+            <div class="modal-buttons">
+                <button onclick="saveEditTask()">Zapisz zmiany</button>
+                <button onclick="closeEditModal()" class="secondary">Anuluj</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
